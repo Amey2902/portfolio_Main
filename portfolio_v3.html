@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amey Shinde</title>
+<meta name="claude:search" content="Personal portfolio of Amey Shinde, a third-year blockchain student in Pune who builds full-stack web apps and AI systems. A quiet black and orange page with serif text, handwritten margin notes, project write-ups with live links, and a list of certificates.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{--bg:#121110;--fg:#efe8dc;--mut:#a59d90;--o:#ff6a1a;--ln:#332f2a;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4eee3;--fg:#17140f;--mut:#6a6357;--o:#d9540a;--ln:#d6cdbc;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:radial-gradient(ellipse 900px 480px at 78% 120px,color-mix(in srgb,var(--o) 7%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--o);color:#111}
+a{color:inherit;text-decoration-color:var(--o);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--o)}
+.serif,h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:400}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-weight:500;color:var(--o);font-size:24px;line-height:1.1}
+#bar{position:fixed;left:0;top:0;width:3px;height:0;background:var(--o);z-index:40}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.hd-in{max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 6vw 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px}
+header nav{display:flex;gap:18px;font-size:15px;align-items:baseline}
+header nav a{text-decoration:none;color:var(--mut)}
+header nav a:hover,header nav a.on{color:var(--o)}
+.hm{display:none}
+@media(min-width:700px){.hm{display:inline}}
+#th{font:inherit;font-size:14px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1080px;margin:0 auto;padding:0 6vw}
+section{padding:64px 0 24px}
+.sec{border-top:1px solid var(--ln);padding:72px 0 36px}
+#top{padding:56px 0 64px;position:relative;display:grid;gap:40px;align-items:center}
+@media(min-width:880px){
+  #top{grid-template-columns:minmax(0,1.35fr) minmax(270px,.78fr);gap:56px;padding:72px 0 76px}
+  .sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+  .sec-head{position:sticky;top:92px}
+}
+h1{font-size:clamp(52px,9vw,96px);line-height:1;letter-spacing:-.02em;position:relative;display:inline-block;margin:4px 0 26px}
+.sq{position:absolute;left:0;bottom:-16px;width:100%;height:14px;overflow:visible}
+.sq path{fill:none;stroke:var(--o);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s .6s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.intro{font-size:clamp(19px,2.4vw,24px);line-height:1.5;max-width:34em}
+.sticker{display:inline-block;margin:26px 0 0;padding:6px 14px;border:2px solid var(--o);border-radius:4px;transform:rotate(-2.5deg);color:var(--o);font-family:Caveat,cursive;font-size:25px;font-weight:700}
+.links{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap}
+.hero-card{border:1px dashed var(--ln);border-radius:6px;padding:24px 24px 20px;position:relative;background:color-mix(in srgb,var(--fg) 2.5%,transparent)}
+.card-tag{position:absolute;top:-15px;left:18px;background:var(--bg);padding:0 8px;transform:rotate(-1.5deg)}
+.card-list{list-style:none;padding:0;margin:4px 0 18px;font-size:15px}
+.card-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--ln)}
+.card-list li:last-child{border-bottom:0}
+.card-list span:first-child{color:var(--mut)}
+.card-list span:last-child{text-align:right}
+.card-live{padding-top:14px;border-top:1px solid var(--ln);font-size:15px}
+.card-live small{display:block;color:var(--mut);margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.card-live-links{display:flex;gap:16px;flex-wrap:wrap}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;margin-bottom:22px;letter-spacing:-.01em}
+@media(min-width:880px){.sec-head h2{margin-bottom:0}}
+h2 .hand{display:block;margin-bottom:4px}
+p+p{margin-top:16px}
+.facts{margin-top:28px;list-style:none;padding:0}
+.facts li{display:flex;gap:8px;align-items:baseline;padding:4px 0}
+.facts li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--ln);min-width:20px}
+.facts span:first-child{color:var(--mut);order:0}
+.facts span:last-child{order:2;text-align:right}
+.skills dt{font-family:Fraunces,Georgia,serif;font-size:19px;margin-top:18px}
+.skills dd{color:var(--mut)}
+.proj{padding:36px 0;border-top:1px solid var(--ln);position:relative}
+.proj:first-of-type{border-top:0;padding-top:4px}
+.proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.proj h3{font-size:clamp(26px,4vw,34px);line-height:1.15;margin-bottom:4px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:14px}
+.proj ul{margin:14px 0 0 20px;color:var(--mut)}
+.proj li{margin:5px 0}
+.note{transform:rotate(2deg);flex-shrink:0}
+@media(max-width:600px){.proj-top{flex-direction:column;gap:4px}.note{order:-1;transform:rotate(-1deg)}}
+.lk{margin-top:16px;display:flex;gap:20px;flex-wrap:wrap}
+.cert{display:block;padding:12px 0;border-top:1px dotted var(--ln);text-decoration:none}
+.cert:last-child{border-bottom:1px dotted var(--ln)}
+.cert b{font-weight:600}
+.cert span{display:block;color:var(--mut);font-size:15px}
+.cert:hover{padding-left:8px}
+.cert,.facts li{transition:padding .25s}
+.mail{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,5vw,38px);word-break:break-all}
+footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:15px}
+.fd{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.fd.in{opacity:1;transform:none}
+.hero-in{animation:fi 1s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fd{opacity:1;transform:none}.sq path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <div class="hd-in">
+    <b>Amey Shinde</b>
+    <nav><a class="hm" href="#about">About</a><a class="hm" href="#work">Work</a><a class="hm" href="#projects">Projects</a><a class="hm" href="#certs">Certificates</a><a href="#contact">Contact</a><button id="th">light / dark</button></nav>
+  </div>
+</header>
+
+<main>
+<section id="top">
+  <div class="hero-main">
+    <p class="hand hero-in">hi, I’m</p>
+    <h1 class="hero-in" style="animation-delay:.1s">Amey<svg class="sq" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 30 1, 55 13, 90 6 S 150 11, 185 5 S 255 11, 297 4"/></svg></h1>
+    <p class="intro hero-in" style="animation-delay:.25s">I’m a third-year blockchain student in Pune. I build full-stack web apps and AI systems: RAG, LLM tool calling and multi-agent workflows. I like putting things on a real server so I can send someone a link.</p>
+    <span class="sticker hero-in" style="animation-delay:.4s">looking for an internship</span>
+    <div class="links hero-in" style="animation-delay:.5s">
+      <a href="mailto:amey020607@gmail.com">Email</a>
+      <a href="https://github.com/Amey2902" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/amey-shinde-389b14322" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <aside class="hero-card hero-in" style="animation-delay:.35s" aria-label="Quick overview">
+    <span class="hand card-tag">at a glance</span>
+    <ul class="card-list">
+      <li><span>Degree</span><span>B.E. Blockchain ’28</span></li>
+      <li><span>CGPA</span><span>9.45 / 10</span></li>
+      <li><span>Focus</span><span>Full-Stack · RAG &amp; Agents</span></li>
+      <li><span>Location</span><span>Pune, India</span></li>
+    </ul>
+    <div class="card-live">
+      <small>Live deployments</small>
+      <div class="card-live-links">
+        <a href="http://13.60.105.142/" target="_blank" rel="noopener">QueueFlow ↗</a>
+        <a href="http://16.171.253.186/" target="_blank" rel="noopener">DevShowcase ↗</a>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section id="about" class="sec">
+  <div class="sec-head">
+    <h2 class="fd"><span class="hand">a bit about me</span>Blockchain degree, web developer habits</h2>
+  </div>
+  <div class="sec-body">
+    <p class="fd">I’m doing a B.E. in Blockchain Technology (Hons.) at Savitribai Phule Pune University. I’ve built Solidity contracts, but what I enjoy most is the full-stack side: APIs, databases, a React front end, and getting it all running in Docker on AWS.</p>
+    <p class="fd">AI is a big part of what I build: RAG, LLM tool calling, embeddings and multi-agent systems. DevShowcase and the DevOps Investigator below are both built around it.</p>
+    <ul class="facts fd">
+      <li><span>Studying</span><span>B.E. Blockchain Technology, SPPU, class of 2028</span></li>
+      <li><span>CGPA</span><span>9.45 / 10</span></li>
+      <li><span>LeetCode</span><span>90+ problems solved</span></li>
+      <li><span>Based in</span><span>Pune, India</span></li>
+    </ul>
+    <h3 class="fd" style="margin-top:44px;font-size:24px">What I work with</h3>
+    <dl class="skills fd">
+      <dt>Languages</dt><dd>JavaScript, Python, Solidity, HTML, CSS</dd>
+      <dt>Web</dt><dd>React.js, Node.js, Express.js, Django REST Framework, REST APIs</dd>
+      <dt>AI</dt><dd>RAG, LLM tool calling, embeddings, prompt engineering, agentic systems, plus how transformers and tokenization work</dd>
+      <dt>Data</dt><dd>MongoDB, Supabase, Redis, SQL, Pandas, NumPy, Power BI, Tableau</dd>
+      <dt>Blockchain</dt><dd>Ethereum, smart contracts, NFTs, Hardhat, MetaMask, IPFS, Web3.js</dd>
+      <dt>DevOps</dt><dd>Docker, Docker Compose, Jenkins, CI/CD, AWS EC2, Celery, Git</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="work" class="sec">
+  <div class="sec-head">
+    <h2 class="fd"><span class="hand">first real job</span>Chandrarang Group</h2>
+  </div>
+  <div class="sec-body">
+    <p class="meta fd">On-the-Job Trainee · Sept – Nov 2026 · Hybrid</p>
+    <p class="fd">I designed, developed and finished a web and mobile application for the group’s nursery, start to end. The company recognized me for the work and for the part I played in getting it delivered.</p>
+  </div>
+</section>
+
+<section id="projects" class="sec">
+  <div class="sec-head">
+    <h2 class="fd"><span class="hand">things I’ve made</span>Projects</h2>
+  </div>
+  <div class="sec-body">
+    <article class="proj fd">
+      <div class="proj-top">
+        <h3>QueueFlow</h3>
+        <span class="hand note">live, go click around</span>
+      </div>
+      <p class="meta">Node.js, React, MongoDB · deployed on AWS EC2</p>
+      <p>A real-time queue booking system. People book a slot, and priority bookings are served first. The rest are handed to counters in round-robin order, so no single counter gets buried.</p>
+      <div class="lk"><a href="http://13.60.105.142/" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/Amey2902/QueueFLow" target="_blank" rel="noopener">Source code</a></div>
+    </article>
+
+    <article class="proj fd">
+      <div class="proj-top">
+        <h3>DevShowcase</h3>
+        <span class="hand note">also live</span>
+      </div>
+      <p class="meta">React, Django REST Framework, Python, Supabase, Docker, AWS EC2</p>
+      <p>Point it at a GitHub repo or a folder of source code and it finds the API endpoints for you.</p>
+      <ul><li>Django REST APIs handle project ingestion, endpoint parsing and metadata storage.</li><li>AI generates request schemas, and a translation engine converts endpoints from one backend framework to another.</li><li>There’s a live API testing environment built in.</li></ul>
+      <div class="lk"><a href="http://16.171.253.186/" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/Amey2902/DevShowcaseFinal" target="_blank" rel="noopener">Source code</a></div>
+    </article>
+
+    <article class="proj fd">
+      <div class="proj-top">
+        <h3>Multi-Agent DevOps Incident Investigator</h3>
+        <span class="hand note">I break things on purpose here</span>
+      </div>
+      <p class="meta">Python, FastAPI, LangGraph, PostgreSQL + pgvector, React, Docker</p>
+      <p>When something goes wrong, a set of agents look into it and suggest the likely root cause, with the evidence behind it.</p>
+      <ul><li>A LangGraph workflow with a specialized node for each step of the investigation.</li><li>RAG over DevOps runbooks, and read-only tools for logs, container stats and runbook search.</li><li>To test it, I wrote a harness that injects faults: a memory leak, database connection exhaustion, CPU throttling and a Redis outage.</li><li>A React dashboard on top, all run with Docker Compose.</li></ul>
+      <div class="lk"><a href="https://github.com/Amey2902" target="_blank" rel="noopener">Source on GitHub</a></div>
+    </article>
+
+    <article class="proj fd">
+      <div class="proj-top">
+        <h3>Web3 Ticketing System</h3>
+        <span class="hand note">built with others</span>
+      </div>
+      <p class="meta">React, Solidity, Ethereum, Hardhat, MetaMask, IPFS</p>
+      <p>An NFT ticketing platform. Each ticket’s ownership is checked on-chain, so fakes and duplicates don’t get through.</p>
+      <ul><li>Solidity contracts for minting, tracking owners and handling resale.</li><li>Royalties are split automatically between organizers and stakeholders, and each wallet has a purchase limit to discourage scalping.</li><li>Login and transaction signing go through MetaMask.</li></ul>
+      <div class="lk"><a href="https://github.com/Amey2902" target="_blank" rel="noopener">Source on GitHub</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="certs" class="sec">
+  <div class="sec-head">
+    <h2 class="fd"><span class="hand">receipts</span>Certificates</h2>
+  </div>
+  <div class="sec-body">
+    <div id="ce" class="fd"></div>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <div class="sec-head">
+    <h2 class="fd"><span class="hand">say hi</span>Got an internship in mind?</h2>
+  </div>
+  <div class="sec-body">
+    <p class="fd" style="margin-bottom:18px">I’m looking for on-the-job training in full-stack or software development. Email is the quickest way to reach me.</p>
+    <p class="fd"><a class="mail" href="mailto:amey020607@gmail.com">amey020607@gmail.com</a></p>
+    <p class="fd" style="margin-top:16px;color:var(--mut)">Phone: <a href="tel:+917559137299">+91 75591 37299</a></p>
+    <footer>Amey Sunil Shinde · Pune, Maharashtra</footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+var CE=[["Chandrarang Group","On-the-Job Training Completion","https://drive.google.com/file/d/1UndSl7d6ngmQAdzLzYw0op7SVZDEtevQ/view?usp=drivesdk"],["SPPU Rise In","INTO the Midnight Bootcamp","https://www.risein.com/certificates/Jlers9wK"],["IBM / Cognitive Class","Python 101 for Data Science","https://courses.cognitiveclass.ai/certificates/20b33ec467a8419db9e0c1acb00c2507"],["Udemy","Complete Full-Stack Web Development Bootcamp","https://www.udemy.com/certificate/UC-7a334612-7bf2-4874-b2dd-75b274ddeb6d/"],["Samsung Innovation Campus","Artificial Intelligence","https://drive.google.com/file/d/1_-R1gYX16LG3ZMLexiJbo_ip6xUqilKf/view?usp=drivesdk"],["Deloitte (Forage)","Data Analytics Job Simulation","https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_69bfaa4e9cb059337c7ff0a7_1774171681034_completion_certificate.pdf?raw=1"]];
+document.getElementById("ce").innerHTML=CE.map(function(c){return '<a class="cert" href="'+c[2]+'" target="_blank" rel="noopener"><b>'+c[0]+'</b><span>'+c[1]+' →</span></a>'}).join("");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll(".fd").forEach(function(x){io.observe(x)});
+var bar=document.getElementById("bar"),L=[].slice.call(document.querySelectorAll("header nav a.hm")),S=["about","work","projects","certs"].map(function(i){return document.getElementById(i)});
+function sc(){var h=document.documentElement;bar.style.height=scrollY/(h.scrollHeight-innerHeight)*100+"%";var c=-1;S.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)c=i});L.forEach(function(a,i){a.classList.toggle("on",i===c)})}
+addEventListener("scroll",sc,{passive:true});sc();
+document.getElementById("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light"};
+})();
+</script>
+</body>
+</html>
