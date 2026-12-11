@@ -19,7 +19,7 @@ a:hover{color:var(--o)}
 .hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-weight:500;color:var(--o);font-size:24px;line-height:1.1}
 #bar{position:fixed;left:0;top:0;width:3px;height:0;background:var(--o);z-index:40}
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
-.hd-in{max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 6vw 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hd-in{max-width:1120px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 6vw 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 header b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px}
 header nav{display:flex;gap:18px;font-size:15px;align-items:baseline}
 header nav a{text-decoration:none;color:var(--mut)}
@@ -27,13 +27,13 @@ header nav a:hover,header nav a.on{color:var(--o)}
 .hm{display:none}
 @media(min-width:700px){.hm{display:inline}}
 #th{font:inherit;font-size:14px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-main{max-width:1080px;margin:0 auto;padding:0 6vw}
+main{max-width:1120px;margin:0 auto;padding:0 6vw}
 section{padding:64px 0 24px}
 .sec{border-top:1px solid var(--ln);padding:72px 0 36px}
 #top{padding:56px 0 64px;position:relative;display:grid;gap:40px;align-items:center}
 @media(min-width:880px){
   #top{grid-template-columns:minmax(0,1.35fr) minmax(270px,.78fr);gap:56px;padding:72px 0 76px}
-  .sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+  .sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
   .sec-head{position:sticky;top:92px}
 }
 h1{font-size:clamp(52px,9vw,96px);line-height:1;letter-spacing:-.02em;position:relative;display:inline-block;margin:4px 0 26px}
@@ -62,18 +62,73 @@ p+p{margin-top:16px}
 .facts li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--ln);min-width:20px}
 .facts span:first-child{color:var(--mut);order:0}
 .facts span:last-child{order:2;text-align:right}
-.skills dt{font-family:Fraunces,Georgia,serif;font-size:19px;margin-top:18px}
-.skills dd{color:var(--mut)}
-.proj{padding:36px 0;border-top:1px solid var(--ln);position:relative}
-.proj:first-of-type{border-top:0;padding-top:4px}
-.proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.proj h3{font-size:clamp(26px,4vw,34px);line-height:1.15;margin-bottom:4px}
-.meta{color:var(--mut);font-size:15px;margin-bottom:14px}
-.proj ul{margin:14px 0 0 20px;color:var(--mut)}
-.proj li{margin:5px 0}
+.sk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sk-tab{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.sk-tab:hover{border-color:var(--o);color:var(--fg)}
+.sk-tab.on{background:var(--o);border-color:var(--o);color:#121110;font-weight:600}
+.deck-stage{padding-top:46px}
+.deck{position:relative;perspective:1100px;transform-style:preserve-3d}
+.sk-deck{height:230px;max-width:520px}
+@media(max-width:520px){.sk-deck{height:265px}}
+.d-card{position:absolute;inset:0;border-radius:14px;padding:22px 24px;border:1px solid var(--c-bd,var(--ln));background:var(--c-bg,#1b1917);color:var(--c-fg,var(--fg));box-shadow:0 18px 36px -18px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;user-select:none;transform-origin:center bottom;transition:transform .48s cubic-bezier(.22,1.18,.36,1),opacity .36s ease,box-shadow .36s ease;will-change:transform,opacity}
+.d-card[data-tone="0"]{--c-bg:#1b1917;--c-fg:#efe8dc;--c-mut:#a59d90;--c-bd:#3a342e}
+.d-card[data-tone="1"]{--c-bg:#2a2520;--c-fg:#f4eee3;--c-mut:#bfb5a6;--c-bd:#473f36}
+.d-card[data-tone="2"]{--c-bg:#efe8dc;--c-fg:#17140f;--c-mut:#645c50;--c-bd:#d4cbb8}
+.d-card[data-tone="3"]{--c-bg:#141312;--c-fg:#efe8dc;--c-mut:#a59d90;--c-bd:#ff6a1a}
+:root[data-theme="light"] .d-card[data-tone="0"]{--c-bg:#fffaf2;--c-fg:#17140f;--c-mut:#6a6357;--c-bd:#d6cdbc}
+:root[data-theme="light"] .d-card[data-tone="1"]{--c-bg:#e8dfd0;--c-fg:#17140f;--c-mut:#5a5348;--c-bd:#c8bca6}
+:root[data-theme="light"] .d-card[data-tone="2"]{--c-bg:#1b1917;--c-fg:#efe8dc;--c-mut:#b0a79a;--c-bd:#332f2a}
+:root[data-theme="light"] .d-card[data-tone="3"]{--c-bg:#fff5ec;--c-fg:#17140f;--c-mut:#6a6357;--c-bd:#d9540a}
+.d-card[data-pos="0"]{transform:translate3d(0,0,0) scale(1);opacity:1;z-index:6}
+.d-card[data-pos="1"]{transform:translate3d(0,-14px,-20px) scale(.94);opacity:.95;z-index:5}
+.d-card[data-pos="2"]{transform:translate3d(0,-27px,-40px) scale(.88);opacity:.85;z-index:4}
+.d-card[data-pos="3"]{transform:translate3d(0,-39px,-60px) scale(.82);opacity:.72;z-index:3}
+.d-card[data-pos="4"],.d-card[data-pos="5"]{transform:translate3d(0,-46px,-80px) scale(.76);opacity:0;pointer-events:none;z-index:1}
+.d-card.is-leaving{transform:translate3d(0,48px,50px) rotateX(-16deg) scale(.92)!important;opacity:0!important;z-index:10!important;pointer-events:none;transition:transform .34s cubic-bezier(.4,0,.2,1),opacity .26s ease}
+.d-card.no-tr{transition:none!important}
+.d-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.d-idx{font-size:12px;letter-spacing:.08em;color:var(--c-mut,var(--mut));font-variant-numeric:tabular-nums}
+.sk-title{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1}
+.sk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sk-chip{font-size:14px;padding:5px 11px;border-radius:6px;border:1px solid color-mix(in srgb,var(--c-fg) 18%,transparent);background:color-mix(in srgb,var(--c-fg) 6%,transparent);color:var(--c-fg)}
+.d-card[data-pos="0"] .sk-chip{animation:chipPop .42s cubic-bezier(.22,1.28,.36,1) both;animation-delay:calc(var(--i,0) * 45ms + 80ms)}
+@keyframes chipPop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.sk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;max-width:520px;font-size:13px;color:var(--mut)}
+.sk-ctrl{display:flex;gap:10px;align-items:center}
+.btn-sm{font:inherit;font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
+.btn-sm:hover{border-color:var(--o);color:var(--o)}
+.btn-sm:active{transform:scale(.96)}
+.btn-next{background:var(--o);border-color:var(--o);color:#121110;font-weight:600}
+.btn-next:hover{background:color-mix(in srgb,var(--o) 88%,#fff);border-color:var(--o);color:#121110}
+.proj-stage{display:grid;gap:32px;align-items:start}
+@media(min-width:980px){.proj-stage{grid-template-columns:310px minmax(0,1fr);gap:36px}}
+.proj-deck{height:268px;width:100%}
+.p-card-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-mut)}
+.p-dot{width:7px;height:7px;border-radius:50%;background:var(--o);box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 24%,transparent)}
+.p-card-title{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,2.5vw,26px);line-height:1.15;margin:8px 0 6px}
+.p-card-stack{font-size:13.5px;color:var(--c-mut);line-height:1.45}
+.p-card-hint{font-size:12.5px;color:var(--c-mut);display:flex;justify-content:space-between;align-items:center;border-top:1px dotted color-mix(in srgb,var(--c-fg) 18%,transparent);padding-top:10px}
+.deck-ctrls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.deck-dots{display:flex;gap:6px;align-items:center}
+.deck-dot{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--ln);cursor:pointer;transition:transform .2s,background .2s}
+.deck-dot.on{background:var(--o);transform:scale(1.3)}
+.proj-explain{border:1px solid var(--ln);border-radius:12px;padding:24px 26px;background:color-mix(in srgb,var(--fg) 2.5%,transparent);position:relative;overflow:hidden}
+.proj-explain.is-entering{animation:boxReveal .48s cubic-bezier(.22,1.12,.36,1) both}
+@keyframes boxReveal{
+  0%{opacity:0;transform:translateY(18px) scale(.965);border-color:var(--o)}
+  60%{border-color:color-mix(in srgb,var(--o) 55%,var(--ln))}
+  100%{opacity:1;transform:none;border-color:var(--ln)}
+}
+.proj-explain.is-entering .ex-stagger{animation:exFade .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 55ms + 90ms)}
+@keyframes exFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ex-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--o);font-weight:600}
+.proj-explain h3{font-size:clamp(24px,3.2vw,30px);line-height:1.15;margin-bottom:4px}
+.meta{color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.proj-explain ul{margin:14px 0 0 18px;color:var(--mut)}
+.proj-explain li{margin:6px 0}
 .note{transform:rotate(2deg);flex-shrink:0}
-@media(max-width:600px){.proj-top{flex-direction:column;gap:4px}.note{order:-1;transform:rotate(-1deg)}}
-.lk{margin-top:16px;display:flex;gap:20px;flex-wrap:wrap}
+.lk{margin-top:18px;padding-top:14px;border-top:1px dotted var(--ln);display:flex;gap:20px;flex-wrap:wrap}
 .cert{display:block;padding:12px 0;border-top:1px dotted var(--ln);text-decoration:none}
 .cert:last-child{border-bottom:1px dotted var(--ln)}
 .cert b{font-weight:600}
@@ -143,14 +198,19 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--m
       <li><span>Based in</span><span>Pune, India</span></li>
     </ul>
     <h3 class="fd" style="margin-top:44px;font-size:24px">What I work with</h3>
-    <dl class="skills fd">
-      <dt>Languages</dt><dd>JavaScript, Python, Solidity, HTML, CSS</dd>
-      <dt>Web</dt><dd>React.js, Node.js, Express.js, Django REST Framework, REST APIs</dd>
-      <dt>AI</dt><dd>RAG, LLM tool calling, embeddings, prompt engineering, agentic systems, plus how transformers and tokenization work</dd>
-      <dt>Data</dt><dd>MongoDB, Supabase, Redis, SQL, Pandas, NumPy, Power BI, Tableau</dd>
-      <dt>Blockchain</dt><dd>Ethereum, smart contracts, NFTs, Hardhat, MetaMask, IPFS, Web3.js</dd>
-      <dt>DevOps</dt><dd>Docker, Docker Compose, Jenkins, CI/CD, AWS EC2, Celery, Git</dd>
-    </dl>
+    <div id="skills-wrap" class="fd">
+      <div class="sk-tabs" id="sk-tabs" role="tablist" aria-label="Skill categories"></div>
+      <div class="deck-stage">
+        <div class="deck sk-deck" id="sk-deck" aria-live="polite"></div>
+      </div>
+      <div class="sk-foot">
+        <span id="sk-status">Auto-cycling · click card or pill</span>
+        <div class="sk-ctrl">
+          <button type="button" class="btn-sm" id="sk-toggle">Pause</button>
+          <button type="button" class="btn-sm" id="sk-next">Next →</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -169,48 +229,19 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--m
     <h2 class="fd"><span class="hand">things I’ve made</span>Projects</h2>
   </div>
   <div class="sec-body">
-    <article class="proj fd">
-      <div class="proj-top">
-        <h3>QueueFlow</h3>
-        <span class="hand note">live, go click around</span>
+    <div class="proj-stage fd" id="proj-stage" tabindex="0" aria-label="Projects showcase">
+      <div class="proj-deck-col">
+        <div class="deck-stage">
+          <div class="deck proj-deck" id="proj-deck"></div>
+        </div>
+        <div class="deck-ctrls">
+          <button type="button" class="btn-sm" id="proj-prev">← Prev</button>
+          <div class="deck-dots" id="proj-dots" aria-label="Project selector"></div>
+          <button type="button" class="btn-sm btn-next" id="proj-next">Next →</button>
+        </div>
       </div>
-      <p class="meta">Node.js, React, MongoDB · deployed on AWS EC2</p>
-      <p>A real-time queue booking system. People book a slot, and priority bookings are served first. The rest are handed to counters in round-robin order, so no single counter gets buried.</p>
-      <div class="lk"><a href="http://13.60.105.142/" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/Amey2902/QueueFLow" target="_blank" rel="noopener">Source code</a></div>
-    </article>
-
-    <article class="proj fd">
-      <div class="proj-top">
-        <h3>DevShowcase</h3>
-        <span class="hand note">also live</span>
-      </div>
-      <p class="meta">React, Django REST Framework, Python, Supabase, Docker, AWS EC2</p>
-      <p>Point it at a GitHub repo or a folder of source code and it finds the API endpoints for you.</p>
-      <ul><li>Django REST APIs handle project ingestion, endpoint parsing and metadata storage.</li><li>AI generates request schemas, and a translation engine converts endpoints from one backend framework to another.</li><li>There’s a live API testing environment built in.</li></ul>
-      <div class="lk"><a href="http://16.171.253.186/" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/Amey2902/DevShowcaseFinal" target="_blank" rel="noopener">Source code</a></div>
-    </article>
-
-    <article class="proj fd">
-      <div class="proj-top">
-        <h3>Multi-Agent DevOps Incident Investigator</h3>
-        <span class="hand note">I break things on purpose here</span>
-      </div>
-      <p class="meta">Python, FastAPI, LangGraph, PostgreSQL + pgvector, React, Docker</p>
-      <p>When something goes wrong, a set of agents look into it and suggest the likely root cause, with the evidence behind it.</p>
-      <ul><li>A LangGraph workflow with a specialized node for each step of the investigation.</li><li>RAG over DevOps runbooks, and read-only tools for logs, container stats and runbook search.</li><li>To test it, I wrote a harness that injects faults: a memory leak, database connection exhaustion, CPU throttling and a Redis outage.</li><li>A React dashboard on top, all run with Docker Compose.</li></ul>
-      <div class="lk"><a href="https://github.com/Amey2902" target="_blank" rel="noopener">Source on GitHub</a></div>
-    </article>
-
-    <article class="proj fd">
-      <div class="proj-top">
-        <h3>Web3 Ticketing System</h3>
-        <span class="hand note">built with others</span>
-      </div>
-      <p class="meta">React, Solidity, Ethereum, Hardhat, MetaMask, IPFS</p>
-      <p>An NFT ticketing platform. Each ticket’s ownership is checked on-chain, so fakes and duplicates don’t get through.</p>
-      <ul><li>Solidity contracts for minting, tracking owners and handling resale.</li><li>Royalties are split automatically between organizers and stakeholders, and each wallet has a purchase limit to discourage scalping.</li><li>Login and transaction signing go through MetaMask.</li></ul>
-      <div class="lk"><a href="https://github.com/Amey2902" target="_blank" rel="noopener">Source on GitHub</a></div>
-    </article>
+      <article class="proj-explain" id="proj-explain" aria-live="polite"></article>
+    </div>
   </div>
 </section>
 
@@ -246,6 +277,126 @@ var bar=document.getElementById("bar"),L=[].slice.call(document.querySelectorAll
 function sc(){var h=document.documentElement;bar.style.height=scrollY/(h.scrollHeight-innerHeight)*100+"%";var c=-1;S.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)c=i});L.forEach(function(a,i){a.classList.toggle("on",i===c)})}
 addEventListener("scroll",sc,{passive:true});sc();
 document.getElementById("th").onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light"};
+
+function pad2(n){return n<10?"0"+(n+1):""+(n+1)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function createDeck(el,items,renderCard,onSelect){
+  el.innerHTML=items.map(function(item,i){
+    return '<div class="d-card" data-idx="'+i+'" data-tone="'+(i%4)+'" data-pos="'+i+'">'+renderCard(item,i,items.length)+'</div>';
+  }).join("");
+  var cards=[].slice.call(el.children),cur=0,timer=null,leaving=null,n=cards.length;
+  function applyPos(skip){
+    cards.forEach(function(c,i){
+      var pos=(i-cur+n)%n;
+      if(skip===i){c.classList.add("no-tr");c.setAttribute("data-pos",pos);void c.offsetWidth;c.classList.remove("no-tr")}
+      else c.setAttribute("data-pos",pos);
+    });
+  }
+  function clearLeave(){
+    if(timer){clearTimeout(timer);timer=null}
+    if(leaving){leaving.classList.add("no-tr");leaving.classList.remove("is-leaving");void leaving.offsetWidth;leaving.classList.remove("no-tr");leaving=null}
+  }
+  function go(nextIdx,dir){
+    nextIdx=((nextIdx%n)+n)%n;
+    if(nextIdx===cur)return;
+    clearLeave();
+    var prev=cur;
+    if(dir>=0){
+      leaving=cards[prev];
+      leaving.classList.add("is-leaving");
+      cur=nextIdx;
+      cards.forEach(function(c,i){if(i!==prev)c.setAttribute("data-pos",(i-cur+n)%n)});
+      timer=setTimeout(function(){
+        if(!leaving)return;
+        leaving.classList.add("no-tr");
+        leaving.classList.remove("is-leaving");
+        leaving.setAttribute("data-pos",(prev-cur+n)%n);
+        void leaving.offsetWidth;
+        leaving.classList.remove("no-tr");
+        leaving=null;timer=null;
+      },360);
+    }else{
+      var incoming=cards[nextIdx];
+      incoming.classList.add("no-tr");
+      incoming.classList.add("is-leaving");
+      void incoming.offsetWidth;
+      cur=nextIdx;
+      incoming.classList.remove("no-tr");
+      applyPos();
+      requestAnimationFrame(function(){incoming.classList.remove("is-leaving")});
+    }
+    if(onSelect)onSelect(cur);
+  }
+  el.addEventListener("click",function(){go(cur+1,1)});
+  if(onSelect)onSelect(0);
+  return {next:function(){go(cur+1,1)},prev:function(){go(cur-1,-1)},go:function(i){go(i,1)},current:function(){return cur}};
+}
+
+var SK=[
+  {name:"Languages",items:["JavaScript","Python","Solidity","HTML","CSS"]},
+  {name:"Web",items:["React.js","Node.js","Express.js","Django REST Framework","REST APIs"]},
+  {name:"AI",items:["RAG","LLM tool calling","Embeddings","Prompt engineering","Agentic systems","Transformers & tokenization"]},
+  {name:"Data",items:["MongoDB","Supabase","Redis","SQL","Pandas","NumPy","Power BI","Tableau"]},
+  {name:"Blockchain",items:["Ethereum","Smart contracts","NFTs","Hardhat","MetaMask","IPFS","Web3.js"]},
+  {name:"DevOps",items:["Docker","Docker Compose","Jenkins","CI/CD","AWS EC2","Celery","Git"]}
+];
+var skTabs=document.getElementById("sk-tabs"),skStatus=document.getElementById("sk-status"),skToggle=document.getElementById("sk-toggle"),skPaused=matchMedia("(prefers-reduced-motion:reduce)").matches,skHover=false;
+skTabs.innerHTML=SK.map(function(s,i){return '<button type="button" class="sk-tab'+(i===0?' on':'')+'" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(s.name)+'</button>'}).join("");
+var skDeck=createDeck(document.getElementById("sk-deck"),SK,function(s,i,len){
+  return '<div class="d-head"><span class="sk-title">'+esc(s.name)+'</span><span class="d-idx">'+pad2(i)+' / 0'+len+'</span></div><div class="sk-chips">'+s.items.map(function(t,j){return '<span class="sk-chip" style="--i:'+j+'">'+esc(t)+'</span>'}).join("")+'</div>';
+},function(idx){
+  [].slice.call(skTabs.children).forEach(function(b,i){b.classList.toggle("on",i===idx);b.setAttribute("aria-selected",i===idx)});
+});
+skTabs.addEventListener("click",function(e){
+  var b=e.target.closest(".sk-tab");if(!b)return;
+  skDeck.go(+b.dataset.i);
+});
+document.getElementById("sk-next").onclick=function(){skDeck.next()};
+function syncSkStatus(){
+  skToggle.textContent=skPaused?"Play":"Pause";
+  skStatus.textContent=skPaused?"Paused · click card or pill":"Auto-cycling · click card or pill";
+}
+skToggle.onclick=function(){skPaused=!skPaused;syncSkStatus()};
+syncSkStatus();
+var skWrap=document.getElementById("skills-wrap");
+skWrap.addEventListener("mouseenter",function(){skHover=true});
+skWrap.addEventListener("mouseleave",function(){skHover=false});
+setInterval(function(){
+  if(skPaused||skHover||document.hidden)return;
+  var r=skWrap.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight)skDeck.next();
+},3400);
+
+var PR=[
+  {title:"QueueFlow",badge:"Live on AWS EC2",live:true,note:"live, go click around",meta:"Node.js, React, MongoDB · deployed on AWS EC2",summary:"A real-time queue booking system. People book a slot, and priority bookings are served first. The rest are handed to counters in round-robin order, so no single counter gets buried.",bullets:[],links:[["Open the live site","http://13.60.105.142/"],["Source code","https://github.com/Amey2902/QueueFLow"]]},
+  {title:"DevShowcase",badge:"Live on AWS EC2",live:true,note:"also live",meta:"React, Django REST Framework, Python, Supabase, Docker, AWS EC2",summary:"Point it at a GitHub repo or a folder of source code and it finds the API endpoints for you.",bullets:["Django REST APIs handle project ingestion, endpoint parsing and metadata storage.","AI generates request schemas, and a translation engine converts endpoints from one backend framework to another.","There’s a live API testing environment built in."],links:[["Open the live site","http://16.171.253.186/"],["Source code","https://github.com/Amey2902/DevShowcaseFinal"]]},
+  {title:"Multi-Agent DevOps Incident Investigator",badge:"Multi-Agent AI",live:false,note:"I break things on purpose here",meta:"Python, FastAPI, LangGraph, PostgreSQL + pgvector, React, Docker",summary:"When something goes wrong, a set of agents look into it and suggest the likely root cause, with the evidence behind it.",bullets:["A LangGraph workflow with a specialized node for each step of the investigation.","RAG over DevOps runbooks, and read-only tools for logs, container stats and runbook search.","To test it, I wrote a harness that injects faults: a memory leak, database connection exhaustion, CPU throttling and a Redis outage.","A React dashboard on top, all run with Docker Compose."],links:[["Source on GitHub","https://github.com/Amey2902"]]},
+  {title:"Web3 Ticketing System",badge:"Ethereum · Smart Contracts",live:false,note:"built with others",meta:"React, Solidity, Ethereum, Hardhat, MetaMask, IPFS",summary:"An NFT ticketing platform. Each ticket’s ownership is checked on-chain, so fakes and duplicates don’t get through.",bullets:["Solidity contracts for minting, tracking owners and handling resale.","Royalties are split automatically between organizers and stakeholders, and each wallet has a purchase limit to discourage scalping.","Login and transaction signing go through MetaMask."],links:[["Source on GitHub","https://github.com/Amey2902"]]}
+];
+var pDots=document.getElementById("proj-dots"),pBox=document.getElementById("proj-explain"),pFirst=true;
+pDots.innerHTML=PR.map(function(p,i){return '<button type="button" class="deck-dot'+(i===0?' on':'')+'" aria-label="Show '+esc(p.title)+'" data-i="'+i+'"></button>'}).join("");
+function renderExplain(idx){
+  var p=PR[idx];
+  pBox.classList.remove("is-entering");
+  pBox.innerHTML='<div class="ex-top ex-stagger" style="--d:0"><span class="ex-kicker">Project '+pad2(idx)+' / 0'+PR.length+'</span><span class="hand note">'+esc(p.note)+'</span></div><h3 class="ex-stagger" style="--d:1">'+esc(p.title)+'</h3><p class="meta ex-stagger" style="--d:2">'+esc(p.meta)+'</p><p class="ex-stagger" style="--d:3">'+esc(p.summary)+'</p>'+(p.bullets.length?'<ul class="ex-stagger" style="--d:4">'+p.bullets.map(function(b){return '<li>'+esc(b)+'</li>'}).join("")+'</ul>':'')+'<div class="lk ex-stagger" style="--d:5">'+p.links.map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div>';
+  if(!pFirst){void pBox.offsetWidth;pBox.classList.add("is-entering")}
+  pFirst=false;
+  [].slice.call(pDots.children).forEach(function(d,i){d.classList.toggle("on",i===idx)});
+}
+var pDeck=createDeck(document.getElementById("proj-deck"),PR,function(p,i,len){
+  return '<div class="d-head"><span class="p-card-badge">'+(p.live?'<span class="p-dot"></span>':'')+esc(p.badge)+'</span><span class="d-idx">'+pad2(i)+' / 0'+len+'</span></div><div><div class="p-card-title">'+esc(p.title)+'</div><p class="p-card-stack">'+esc(p.meta)+'</p></div><div class="p-card-hint"><span class="hand" style="font-size:20px">'+esc(p.note)+'</span><span>Click for next →</span></div>';
+},renderExplain);
+document.getElementById("proj-next").onclick=function(){pDeck.next()};
+document.getElementById("proj-prev").onclick=function(){pDeck.prev()};
+pDots.addEventListener("click",function(e){
+  var d=e.target.closest(".deck-dot");if(!d)return;
+  pDeck.go(+d.dataset.i);
+});
+document.getElementById("proj-stage").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"){e.preventDefault();pDeck.next()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();pDeck.prev()}
+});
 })();
 </script>
 </body>
